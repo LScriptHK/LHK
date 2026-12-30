@@ -1,0 +1,27 @@
+export default {
+  async fetch(request, env) {
+    const response = await fetch(
+      "https://api.github.com/repos/LScriptHK/LHK/contents/main.lua",
+      {
+        headers: {
+          Authorization: `Bearer ${env.GITHUB_TOKEN}`,
+          Accept: "application/vnd.github.raw+json",
+          "User-Agent": "LScriptHK"
+        }
+      }
+    );
+
+    if (!response.ok) {
+      return new Response("Failed to fetch script", {
+        status: response.status
+      });
+    }
+
+    return new Response(await response.text(), {
+      headers: {
+        "Content-Type": "text/plain; charset=utf-8",
+        "Cache-Control": "no-store"
+      }
+    });
+  }
+};
